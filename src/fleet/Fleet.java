@@ -2,6 +2,7 @@ package fleet;
 
 import util.Date;
 import util.List;
+import java.io.File;
 import java.util.Scanner;
 import util.Sort;
 
@@ -82,6 +83,16 @@ public class Fleet extends List<Vehicle> {
         return count;
     }
     /**
+     * Wrapper for GUI integration — allows loading directly from FileChooser.
+     */
+    public int load(File file) {
+        try (Scanner scanner = new Scanner(file)) {
+            return load(scanner);
+        } catch (Exception e) {
+            return 0;  // Return 0 if file not found or invalid
+        }
+    }
+    /**
      * Parses a date in the format M/D/YYYY into a {@link util.Date} object.
      * @param input the date string
      * @return the parsed Date
@@ -142,7 +153,7 @@ public class Fleet extends List<Vehicle> {
      */
     public String printByCityMakeDate() {
         if (isEmpty()) {
-            return "Fleet is empty.";
+            return "There is no vehicle in the fleet.";
         }
 
         StringBuilder result = new StringBuilder();
@@ -176,4 +187,19 @@ public class Fleet extends List<Vehicle> {
         if (city.equals("Newark")) return 3;
         return 4;
     }
+
+    /**
+     * Finds a vehicle in the fleet by its license plate.
+     * @param plate the license plate to search for
+     * @return the Vehicle if found, otherwise null
+     */
+    public Vehicle findVehicleByPlate(String plate) {
+        for (Vehicle v : this) {
+            if (v.getPlate().equalsIgnoreCase(plate)) {
+                return v;
+            }
+        }
+        return null; // not found
+    }
+
 }

@@ -4,68 +4,146 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<GridPane xmlns:fx="http://javafx.com/fxml"
-          fx:controller="Controller"
-          alignment="CENTER"
-          hgap="10" vgap="10">
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Controller"
+            prefWidth="800" prefHeight="600">
 
-    <padding>
-        <Insets top="15" right="15" bottom="15" left="15"/>
-    </padding>
+    <!-- ===== Center: Tabs (Fleet / Reservations / Reports) ===== -->
+    <center>
+        <TabPane fx:id="tabPane">
 
-    <!-- ===== Title ===== -->
-    <Label text="Fleet Management System"
-           GridPane.columnSpan="2"
-           style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+            <tabs>
+                <!-- =================== Fleet Tab =================== -->
+                <Tab text="Fleet">
+                    <content>
+                        <GridPane hgap="10" vgap="10" alignment="CENTER">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
 
-    <!-- ===== File Controls ===== -->
-    <HBox spacing="10" GridPane.rowIndex="1" GridPane.columnSpan="2">
-        <children>
-            <Button text="Load Fleet" onAction="#onLoadFleet"/>
-            <Button text="Print Fleet" onAction="#onPrintFleet"/>
-            <Button text="Print Reservations" onAction="#onPrintReservations"/>
-            <Button text="Print Trips" onAction="#onPrintTrips"/>
-            <Button text="Print Charges" onAction="#onPrintCharges"/>
-        </children>
-    </HBox>
+                            <Label text="Fleet Management System"
+                                   GridPane.columnSpan="2"
+                                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
 
-    <!-- ===== Vehicle Input Fields ===== -->
-    <Label text="Plate:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-    <TextField fx:id="plateField" promptText="e.g. ABC123"
-               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <!-- Buttons: Load, Delete, Print -->
+                            <HBox spacing="10" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                                <children>
+                                    <Button text="Load Fleet" onAction="#onLoadFleet"/>
+                                    <Button text="Delete Vehicle" onAction="#onDeleteVehicle"/>
+                                    <Button text="Print Fleet" onAction="#onPrintFleet"/>
+                                </children>
+                            </HBox>
 
-    <Label text="Make:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-    <TextField fx:id="makeField" promptText="e.g. HONDA"
-               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <!-- Vehicle Input Fields -->
+                            <Label text="Plate:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="plateField" promptText="e.g. 12345S"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-    <Label text="Date Obtained:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-    <TextField fx:id="dateField" promptText="MM/DD/YYYY"
-               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            <Label text="Make:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="makeField" promptText="e.g. HONDA"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-    <Label text="Mileage:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-    <TextField fx:id="mileageField" promptText="e.g. 45000"
-               GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                            <Label text="Date Obtained:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="dateField" promptText="MM/DD/YYYY"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-    <!-- ===== Vehicle Type (Radio Buttons) ===== -->
-    <Label text="Type:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-    <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
-        <children>
-            <RadioButton fx:id="sedanRadio" text="Sedan"/>
-            <RadioButton fx:id="truckRadio" text="Truck"/>
-            <RadioButton fx:id="utilityRadio" text="Utility" />
-        </children>
-    </HBox>
+                            <Label text="Mileage:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="mileageField" promptText="e.g. 45000"
+                                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-    <!-- ===== Add Button ===== -->
-    <Button text="Add Vehicle" onAction="#onAddVehicle"
-            GridPane.rowIndex="7" GridPane.columnIndex="1"
-            style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                            <!-- Removed Dropoff Campus field -->
 
-    <!-- ===== Output Area ===== -->
-    <TextArea fx:id="outputArea"
-              prefRowCount="12"
-              wrapText="true"
-              editable="false"
-              GridPane.rowIndex="8" GridPane.columnSpan="2"/>
+                            <Label text="Type:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                                <children>
+                                    <RadioButton fx:id="sedanRadio" text="Sedan"/>
+                                    <RadioButton fx:id="truckRadio" text="Truck"/>
+                                    <RadioButton fx:id="utilityRadio" text="Utility"/>
+                                </children>
+                            </HBox>
 
-</GridPane>
+                            <Button text="Add Vehicle" onAction="#onAddVehicle"
+                                    GridPane.rowIndex="7" GridPane.columnIndex="1"
+                                    style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                        </GridPane>
+                    </content>
+                </Tab>
+
+                <!--Reservations Tab-->
+                <Tab text="Reservations">
+                    <content>
+                        <GridPane hgap="10" vgap="10" alignment="CENTER">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="Reservations"
+                                   GridPane.columnSpan="2"
+                                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+                            <Label text="Plate:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="bookPlateField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Begin Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="beginDateField" promptText="MM/DD/YYYY"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="End Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="endDateField" promptText="MM/DD/YYYY"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Employee:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="employeeField" promptText="e.g. JOHN"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Dropoff Campus:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="dropoffField" promptText="e.g. LIVINGSTON"
+                                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnSpan="2">
+                                <children>
+                                    <Button text="Book Vehicle" onAction="#onBookVehicle"/>
+                                    <Button text="Cancel Booking" onAction="#onCancelBooking"/>
+                                    <Button text="Return Vehicle" onAction="#onReturnVehicle"/>
+                                </children>
+                            </HBox>
+                        </GridPane>
+                    </content>
+                </Tab>
+
+                <!-- ================= Reports Tab ================= -->
+                <Tab text="Reports">
+                    <content>
+                        <VBox spacing="10" alignment="CENTER">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="Reports" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                            <Button text="Print Reservations" onAction="#onPrintReservations"/>
+                            <Button text="Print By Dept/Employee" onAction="#onPrintDept"/>
+                            <Button text="Print Trips" onAction="#onPrintTrips"/>
+                            <Button text="Print Charges" onAction="#onPrintCharges"/>
+                            <Button text="Quit System" onAction="#onQuit"
+                                    style="-fx-background-color: #D32F2F; -fx-text-fill: white;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+
+    <!--Shared Output Console-->
+    <bottom>
+        <TextArea fx:id="outputArea"
+                  prefHeight="160"
+                  wrapText="true"
+                  editable="false"
+                  style="-fx-font-family: monospace;
+                         -fx-control-inner-background: #111;
+                         -fx-text-fill: #00ff6a;
+                         -fx-font-size: 13;"/>
+    </bottom>
+
+</BorderPane>

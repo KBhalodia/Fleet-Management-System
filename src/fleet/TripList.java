@@ -23,7 +23,7 @@ public class TripList extends List<Trip> {
      */
     public String print() {
         if (isEmpty()) {
-            return "No completed trips to display.\n";
+            return "There is no completed trip.\n";
         }
 
         StringBuilder sb = new StringBuilder();

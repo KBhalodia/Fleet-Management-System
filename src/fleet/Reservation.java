@@ -72,6 +72,18 @@ public class Reservation extends List<Booking> {
     }
 
     /**
+     * Finds an active booking for the given vehicle, regardless of end date.
+     * Used by the Return Vehicle command.
+     */
+    public Booking findByVehicle(Vehicle vehicle) {
+        for (Booking b : this) {
+            if (b.getVehicle().equals(vehicle)) {
+                return b;
+            }
+        }
+        return null;
+    }
+    /**
      * Checks whether the given booking has the earliest ending date
      * among all current bookings.
      * @param booking the booking to check
@@ -133,7 +145,7 @@ public class Reservation extends List<Booking> {
      * Returns bookings ordered by city, plate, and beginning date.
      */
     public String printByCityPlateDate() {
-        if (isEmpty()) return "No bookings in the system.";
+        if (isEmpty()) return "There is no booking record";
 
         Sort.sort(this, (b1, b2) -> {
             int cityCmp = Integer.compare(cityOrder(b1.getVehicle().getCampus()),
